@@ -1,0 +1,8 @@
+# Secrets - never commit
+credentials.env
+.maas_api_key
+*.env
+
+# Local tooling
+.opencode/
+opencode.json
