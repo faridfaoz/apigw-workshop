@@ -1,0 +1,20 @@
+[Unit]
+Description=Nova Shop workshop API
+After=network.target
+
+[Service]
+Type=simple
+User=nova-shop
+Group=nova-shop
+WorkingDirectory=/opt/nova-shop
+Environment=SHOP_DATA=/opt/nova-shop/data
+Environment=SHOP_PORT=8080
+ExecStart=/usr/bin/python3 /opt/nova-shop/backend.py
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/nova-shop/data
+
+[Install]
+WantedBy=multi-user.target
